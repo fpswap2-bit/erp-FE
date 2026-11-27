@@ -1,10 +1,13 @@
-
 import { useCallback, useEffect, useState } from "react";
 import {
     Search,
     RefreshCw,
     ChevronLeft,
-    ChevronRight,Plus} from "lucide-react";
+    ChevronRight,
+    ChevronDown,
+    ChevronUp,
+    Plus,
+} from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import {
@@ -16,15 +19,39 @@ import {
 
 const PAGE_SIZE = 20;
 
+interface SemesterFee {
+    name?: string;
+    semester: number | string;
+    tuition_fees: number;
+    development_fees: number;
+    library_fees: number;
+    late_fees: number;
+    due_date: string | null;
+    fine_per_day: number;
+}
+
+type FeeStructureRecord = FeeStructure & {
+    semester_fees?: SemesterFee[];
+};
+
 const currency = (value: number) =>
     new Intl.NumberFormat("en-IN", {
         style: "currency",
         currency: "INR",
         maximumFractionDigits: 0,
-    }).format(value || 0);
+    }).format(Number(value) || 0);
+
+const formatDate = (value?: string | null) =>
+    value
+        ? new Date(`${value}T00:00:00`).toLocaleDateString("en-IN", {
+            day: "2-digit",
+            month: "short",
+            year: "numeric",
+        })
+        : "Not specified";
 
 export default function FeeStructures() {
-    const [records, setRecords] = useState<FeeStructure[]>([]);
+    const [records, setRecords] = useState<FeeStructureRecord[]>([]);
     const [total, setTotal] = useState(0);
 
     const [options, setOptions] = useState<FeeStructureOptions>({
@@ -38,8 +65,11 @@ export default function FeeStructures() {
     const [studyYear, setStudyYear] = useState("");
     const [page, setPage] = useState(0);
 
+    const [expanded, setExpanded] = useState<string | null>(null);
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState("");
+
+    const navigate = useNavigate();
 
     const loadStructures = useCallback(async () => {
         setLoading(true);
@@ -57,6 +87,7 @@ export default function FeeStructures() {
 
             setRecords(result.records);
             setTotal(result.total);
+            setExpanded(null);
         } catch (err: any) {
             setError(
                 err.response?.data?.message ||
@@ -70,9 +101,7 @@ export default function FeeStructures() {
     useEffect(() => {
         getFeeStructureOptions()
             .then(setOptions)
-            .catch(() => {
-                setError("Unable to load filter options.");
-            });
+            .catch(() => setError("Unable to load filter options."));
     }, []);
 
     useEffect(() => {
@@ -85,31 +114,35 @@ export default function FeeStructures() {
         setBranch("");
         setStudyYear("");
         setPage(0);
+        setExpanded(null);
     };
-    const navigate = useNavigate();
+
+    const toggleExpanded = (name: string) => {
+        setExpanded(current => current === name ? null : name);
+    };
+
     return (
         <div className="space-y-6 text-neutral-800">
 
             {/* Header */}
             <div className="flex items-start justify-between gap-4">
-                 <div>
-                     <h1 className="text-2xl font-semibold">
-                         Fee Structures
-                     </h1>
-                     <p className="mt-1 text-sm text-neutral-500">
-                         View and review semester fee structures
-                         configured for each branch and academic year.
-                     </p>
-                 </div>
+                <div>
+                    <h1 className="text-2xl font-semibold">
+                        Fee Structures
+                    </h1>
+                    <p className="mt-1 text-sm text-neutral-500">
+                        View and review semester fee structures
+                        configured for each branch and academic year.
+                    </p>
+                </div>
 
-                 <Button
-                     variant="default"
-                     onClick={() => navigate("/admin/fee-structure/new")}
-                 >
-                     <Plus size={16} className="mr-2" />
-                     Create Fee Structure
-                 </Button>
-             </div>
+                <Button
+                    onClick={() => navigate("/admin/fee-structure/new")}
+                >
+                    <Plus size={16} className="mr-2" />
+                    Create Fee Structure
+                </Button>
+            </div>
 
             {/* Error */}
             {error && (
@@ -145,7 +178,6 @@ export default function FeeStructures() {
                         className="rounded-lg border border-neutral-200 px-3 py-2.5 text-sm outline-none focus:border-[#8e1b1b]"
                     >
                         <option value="">All Academic Years</option>
-
                         {options.academic_years.map(year => (
                             <option key={year} value={year}>
                                 {year}
@@ -162,7 +194,6 @@ export default function FeeStructures() {
                         className="rounded-lg border border-neutral-200 px-3 py-2.5 text-sm outline-none focus:border-[#8e1b1b]"
                     >
                         <option value="">All Branches</option>
-
                         {options.branches.map(item => (
                             <option key={item} value={item}>
                                 {item}
@@ -179,7 +210,6 @@ export default function FeeStructures() {
                         className="rounded-lg border border-neutral-200 px-3 py-2.5 text-sm outline-none focus:border-[#8e1b1b]"
                     >
                         <option value="">All Study Years</option>
-
                         {[1, 2, 3, 4].map(year => (
                             <option key={year} value={String(year)}>
                                 Year {year}
@@ -221,6 +251,7 @@ export default function FeeStructures() {
 
                         <thead className="bg-neutral-50 text-xs uppercase text-neutral-500">
                             <tr>
+                                <th className="w-10 px-4 py-3"></th>
                                 <th className="px-5 py-3">Branch</th>
                                 <th className="px-5 py-3">Academic Year</th>
                                 <th className="px-5 py-3">Study Year</th>
@@ -241,7 +272,7 @@ export default function FeeStructures() {
                             {loading ? (
                                 <tr>
                                     <td
-                                        colSpan={6}
+                                        colSpan={7}
                                         className="px-5 py-10 text-center text-neutral-500"
                                     >
                                         Loading fee structures...
@@ -250,48 +281,168 @@ export default function FeeStructures() {
                             ) : records.length === 0 ? (
                                 <tr>
                                     <td
-                                        colSpan={6}
+                                        colSpan={7}
                                         className="px-5 py-10 text-center text-neutral-500"
                                     >
                                         No fee structures found.
                                     </td>
                                 </tr>
                             ) : (
-                                records.map(record => (
-                                    <tr
-                                        key={record.name}
-                                        className="hover:bg-neutral-50"
-                                    >
-                                        <td className="px-5 py-4 font-medium">
-                                            {record.branch}
-                                        </td>
+                                records.map(record => {
+                                    const isExpanded = expanded === record.name;
+                                    const semesters = record.semester_fees || [];
 
-                                        <td className="px-5 py-4 text-neutral-600">
-                                            {record.academic_year}
-                                        </td>
+                                    return (
+                                        <>
+                                            <tr
+                                                key={record.name}
+                                                onClick={() => toggleExpanded(record.name)}
+                                                className={`cursor-pointer transition-colors ${
+                                                    isExpanded
+                                                        ? "bg-red-50/40"
+                                                        : "hover:bg-neutral-50"
+                                                }`}
+                                            >
+                                                <td className="px-4 py-4 text-neutral-400">
+                                                    {isExpanded
+                                                        ? <ChevronUp size={17} />
+                                                        : <ChevronDown size={17} />
+                                                    }
+                                                </td>
 
-                                        <td className="px-5 py-4">
-                                            <span className="rounded-full bg-neutral-100 px-2.5 py-1 text-xs font-medium text-neutral-700">
-                                                Year {record.study_year}
-                                            </span>
-                                        </td>
+                                                <td className="px-5 py-4 font-medium">
+                                                    {record.branch}
+                                                </td>
 
-                                        <td className="px-5 py-4 text-right tabular-nums">
-                                            {currency(record.odd_semester_fee)}
-                                        </td>
+                                                <td className="px-5 py-4 text-neutral-600">
+                                                    {record.academic_year}
+                                                </td>
 
-                                        <td className="px-5 py-4 text-right tabular-nums">
-                                            {currency(record.even_semester_fee)}
-                                        </td>
+                                                <td className="px-5 py-4">
+                                                    <span className="rounded-full bg-neutral-100 px-2.5 py-1 text-xs font-medium text-neutral-700">
+                                                        Year {record.study_year}
+                                                    </span>
+                                                </td>
 
-                                        <td className="px-5 py-4 text-right font-semibold tabular-nums">
-                                            {currency(
-                                                Number(record.odd_semester_fee) +
-                                                Number(record.even_semester_fee)
+                                                <td className="px-5 py-4 text-right tabular-nums">
+                                                    {currency(record.odd_semester_fee)}
+                                                </td>
+
+                                                <td className="px-5 py-4 text-right tabular-nums">
+                                                    {currency(record.even_semester_fee)}
+                                                </td>
+
+                                                <td className="px-5 py-4 text-right font-semibold tabular-nums">
+                                                    {currency(
+                                                        Number(record.odd_semester_fee) +
+                                                        Number(record.even_semester_fee)
+                                                    )}
+                                                </td>
+                                            </tr>
+
+                                            {isExpanded && (
+                                                <tr key={`${record.name}-details`}>
+                                                    <td colSpan={7} className="bg-neutral-50/70 px-6 py-5">
+
+                                                        <div className="mb-4 flex items-center justify-between">
+                                                            <div>
+                                                                <h3 className="font-semibold text-neutral-800">
+                                                                    Semester-wise Fee Breakdown
+                                                                </h3>
+                                                                <p className="mt-1 text-xs text-neutral-500">
+                                                                    Detailed fee components and payment deadlines
+                                                                </p>
+                                                            </div>
+
+                                                            <span className="rounded-full bg-white px-3 py-1 text-xs text-neutral-500 ring-1 ring-neutral-200">
+                                                                {semesters.length} semesters configured
+                                                            </span>
+                                                        </div>
+
+                                                        {semesters.length === 0 ? (
+                                                            <div className="rounded-lg border border-dashed border-neutral-300 bg-white px-4 py-8 text-center text-sm text-neutral-500">
+                                                                Semester fee details are not available.
+                                                            </div>
+                                                        ) : (
+                                                            <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+                                                                {semesters
+                                                                    .slice()
+                                                                    .sort((a, b) => Number(a.semester) - Number(b.semester))
+                                                                    .map(item => {
+                                                                        const totalAmount =
+                                                                            Number(item.tuition_fees) +
+                                                                            Number(item.development_fees) +
+                                                                            Number(item.library_fees) +
+                                                                            Number(item.late_fees);
+
+                                                                        return (
+                                                                            <div
+                                                                                key={item.name || item.semester}
+                                                                                className="overflow-hidden rounded-xl border border-neutral-200 bg-white"
+                                                                            >
+                                                                                <div className="flex items-center justify-between border-b border-neutral-100 px-4 py-3">
+                                                                                    <h4 className="font-semibold text-neutral-800">
+                                                                                        Semester {item.semester}
+                                                                                    </h4>
+                                                                                    <span className="text-sm font-semibold text-[#8e1b1b]">
+                                                                                        {currency(totalAmount)}
+                                                                                    </span>
+                                                                                </div>
+
+                                                                                <div className="space-y-3 p-4">
+
+                                                                                    {[
+                                                                                        ["Tuition Fees", item.tuition_fees],
+                                                                                        ["Development Fees", item.development_fees],
+                                                                                        ["Library Fees", item.library_fees],
+                                                                                        ["Fixed Late Fees", item.late_fees],
+                                                                                    ].map(([label, amount]) => (
+                                                                                        <div
+                                                                                            key={String(label)}
+                                                                                            className="flex items-center justify-between text-sm"
+                                                                                        >
+                                                                                            <span className="text-neutral-500">
+                                                                                                {label}
+                                                                                            </span>
+                                                                                            <span className="font-medium tabular-nums text-neutral-800">
+                                                                                                {currency(Number(amount))}
+                                                                                            </span>
+                                                                                        </div>
+                                                                                    ))}
+
+                                                                                    <div className="border-t border-dashed border-neutral-200 pt-3">
+                                                                                        <div className="flex items-center justify-between text-xs">
+                                                                                            <span className="text-neutral-500">
+                                                                                                Due Date
+                                                                                            </span>
+                                                                                            <span className="font-medium text-neutral-700">
+                                                                                                {formatDate(item.due_date)}
+                                                                                            </span>
+                                                                                        </div>
+
+                                                                                        <div className="mt-2 flex items-center justify-between text-xs">
+                                                                                            <span className="text-neutral-500">
+                                                                                                Fine Per Day
+                                                                                            </span>
+                                                                                            <span className="font-medium text-neutral-700">
+                                                                                                {currency(item.fine_per_day)}
+                                                                                            </span>
+                                                                                        </div>
+                                                                                    </div>
+
+                                                                                </div>
+                                                                            </div>
+                                                                        );
+                                                                    })}
+                                                            </div>
+                                                        )}
+
+                                                    </td>
+                                                </tr>
                                             )}
-                                        </td>
-                                    </tr>
-                                ))
+                                        </>
+                                    );
+                                })
                             )}
 
                         </tbody>
@@ -309,7 +460,6 @@ export default function FeeStructures() {
                     </span>
 
                     <div className="flex gap-2">
-
                         <button
                             disabled={page === 0 || loading}
                             onClick={() => setPage(p => p - 1)}
@@ -328,7 +478,6 @@ export default function FeeStructures() {
                         >
                             <ChevronRight size={16} />
                         </button>
-
                     </div>
                 </div>
             </div>

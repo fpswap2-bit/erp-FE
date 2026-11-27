@@ -10,35 +10,35 @@ import ServiceCard from "../../components/common/ServiceCard";
 
 const services = [
     {
-        title: "Enrollment",
+        title: "Registration",
         description:
-            "Complete or review your student enrollment form and required details.",
+            "Complete your student Registration form and required details.",
         icon: ClipboardList,
         to: "/student/enrollment",
     },
     {
-        title: "Fee Structure",
+        title: "Fees",
         description:
-            "View your applicable programme, semester and academic fees.",
+            "View your academic fees.",
         icon: Layers,
         to: "/student/fee-structure",
     },
     {
         title: "Pay Fees",
         description:
-            "Pay outstanding academic fees and track payment progress.",
+            "Pay academic fees and track payment progress.",
         icon: CreditCard,
         to: "/student/pay-fees",
     },
     {
-        title: "Fee Receipts",
+        title: "Receipts",
         description:
             "Access verified fee receipts and download payment records.",
         icon: Receipt,
         to: "/student/receipts",
     },
     {
-        title: "Student Profile",
+        title: "Profile",
         description:
             "View your personal, contact and academic information.",
         icon: UserRound,

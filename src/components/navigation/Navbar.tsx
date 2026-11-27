@@ -9,7 +9,7 @@ import { Button } from "../ui/button";
 
 const STUDENT_LINKS = [
     { label: "Home", to: "/student", end: true },
-    { label: "Enrollment", to: "/student/enrollment" },
+    { label: "SDF", to: "/student/enrollment" },
     { label: "Fee Structure", to: "/student/fee-structure" },
     { label: "Pay Fees", to: "/student/pay-fees" },
     { label: "Receipts", to: "/student/receipts" },

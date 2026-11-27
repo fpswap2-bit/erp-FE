@@ -1,6 +1,15 @@
-
 import { useCallback, useEffect, useState } from "react";
-import { Search, RefreshCw, X, Save, ChevronLeft, ChevronRight } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import {
+    Search,
+    RefreshCw,
+    X,
+    Save,
+    ChevronLeft,
+    ChevronRight,
+    ChevronDown,
+    ChevronUp,
+} from "lucide-react";
 import {
     getFeePlans,
     getFeePlan,
@@ -30,6 +39,7 @@ export default function FeePlan() {
 
     const [selected, setSelected] = useState<FeePlanDetails | null>(null);
     const [items, setItems] = useState<FeePlanItem[]>([]);
+    const [expandedSemester, setExpandedSemester] = useState<string | null>(null);
 
     const [loading, setLoading] = useState(false);
     const [saving, setSaving] = useState(false);
@@ -64,6 +74,7 @@ export default function FeePlan() {
 
     const openPlan = async (name: string) => {
         setError("");
+        setExpandedSemester(null);
 
         try {
             const result = await getFeePlan(name);
@@ -96,10 +107,15 @@ export default function FeePlan() {
         0
     );
 
+    const totalPayable = items.reduce(
+        (sum, item) =>
+            sum + (Number(item.amount) || 0) + (Number(item.late_fine) || 0),
+        0
+    );
+
     const savePlan = async () => {
         if (!selected) return;
 
-        
         setSaving(true);
         setError("");
 
@@ -135,7 +151,9 @@ export default function FeePlan() {
     return (
         <div className="space-y-6 text-neutral-800">
             <div>
-                <h1 className="text-2xl font-semibold">Fee Plans</h1>
+                <h1 className="font-serif text-3xl font-bold tracking-tight text-gray-900">
+                    Fee Plans
+                </h1>
                 <p className="mt-1 text-sm text-neutral-500">
                     Review student fee plans and manage semester fee overrides.
                 </p>
@@ -147,6 +165,7 @@ export default function FeePlan() {
                 </div>
             )}
 
+            {/* Filters */}
             <div className="rounded-xl border border-neutral-200 bg-white p-4">
                 <div className="grid gap-3 md:grid-cols-4">
                     <div className="relative md:col-span-2">
@@ -202,11 +221,13 @@ export default function FeePlan() {
                         onClick={resetFilters}
                         className="flex items-center justify-center gap-2 rounded-lg border border-neutral-200 px-3 py-2 text-sm text-neutral-600 hover:bg-neutral-50"
                     >
-                        <RefreshCw size={15} /> Reset filters
+                        <RefreshCw size={15} />
+                        Reset filters
                     </button>
                 </div>
             </div>
 
+            {/* Student Fee Plan List */}
             <div className="overflow-hidden rounded-xl border border-neutral-200 bg-white">
                 <div className="flex items-center justify-between border-b border-neutral-100 px-5 py-4">
                     <h2 className="font-semibold">Student Fee Plans</h2>
@@ -228,6 +249,7 @@ export default function FeePlan() {
                                 <th className="px-5 py-3"></th>
                             </tr>
                         </thead>
+
                         <tbody className="divide-y divide-neutral-100">
                             {loading ? (
                                 <tr>
@@ -241,38 +263,42 @@ export default function FeePlan() {
                                         No fee plans found.
                                     </td>
                                 </tr>
-                            ) : plans.map(plan => (
-                                <tr key={plan.name} className="hover:bg-neutral-50">
-                                    <td className="px-5 py-4 font-medium">
-                                        {plan.student_name || plan.student}
-                                    </td>
-                                    <td className="px-5 py-4 text-neutral-600">
-                                        {plan.enrollment_number || "—"}
-                                    </td>
-                                    <td className="px-5 py-4">{plan.academic_year}</td>
-                                    <td className="px-5 py-4">{plan.branch}</td>
-                                    <td className="px-5 py-4">Year {plan.study_year}</td>
-                                    <td className="px-5 py-4 text-right font-medium">
-                                        {currency(plan.total_amount)}
-                                    </td>
-                                    <td className="px-5 py-4 text-right">
-                                        <button
-                                            onClick={() => openPlan(plan.name)}
-                                            className="font-medium text-[#8e1b1b] hover:underline"
-                                        >
-                                            Manage
-                                        </button>
-                                    </td>
-                                </tr>
-                            ))}
+                            ) : (
+                                plans.map(plan => (
+                                    <tr key={plan.name} className="hover:bg-neutral-50">
+                                        <td className="px-5 py-4 font-medium">
+                                            {plan.student_name || plan.student}
+                                        </td>
+                                        <td className="px-5 py-4 text-neutral-600">
+                                            {plan.enrollment_number || "—"}
+                                        </td>
+                                        <td className="px-5 py-4">{plan.academic_year}</td>
+                                        <td className="px-5 py-4">{plan.branch}</td>
+                                        <td className="px-5 py-4">Year {plan.study_year}</td>
+                                        <td className="px-5 py-4 text-right font-medium">
+                                            {currency(plan.total_amount)}
+                                        </td>
+                                        <td className="px-5 py-4 text-right">
+                                            <Button
+                                                onClick={() => openPlan(plan.name)}
+                                                className="font-medium text-[#8e1b1b] hover:underline"
+                                            >
+                                                Manage
+                                            </Button>
+                                        </td>
+                                    </tr>
+                                ))
+                            )}
                         </tbody>
                     </table>
                 </div>
 
                 <div className="flex items-center justify-between border-t border-neutral-100 px-5 py-3">
                     <span className="text-xs text-neutral-500">
-                        Showing {total ? page * PAGE_SIZE + 1 : 0}–{Math.min((page + 1) * PAGE_SIZE, total)} of {total}
+                        Showing {total ? page * PAGE_SIZE + 1 : 0}–
+                        {Math.min((page + 1) * PAGE_SIZE, total)} of {total}
                     </span>
+
                     <div className="flex gap-2">
                         <button
                             disabled={page === 0 || loading}
@@ -281,6 +307,7 @@ export default function FeePlan() {
                         >
                             <ChevronLeft size={16} />
                         </button>
+
                         <button
                             disabled={(page + 1) * PAGE_SIZE >= total || loading}
                             onClick={() => setPage(p => p + 1)}
@@ -292,14 +319,20 @@ export default function FeePlan() {
                 </div>
             </div>
 
+            {/* Manage Fee Plan Drawer */}
             {selected && (
                 <div className="fixed inset-0 z-50 flex justify-end bg-black/40">
                     <div className="flex h-full w-full max-w-xl flex-col overflow-y-auto bg-white shadow-xl">
                         <div className="flex items-center justify-between border-b px-6 py-5">
                             <div>
-                                <h2 className="text-lg font-semibold">Manage Fee Plan</h2>
-                                <p className="mt-1 text-xs text-neutral-500">{selected.name}</p>
+                                <h2 className="text-lg font-semibold">
+                                    Manage Fee Plan
+                                </h2>
+                                <p className="mt-1 text-xs text-neutral-500">
+                                    {selected.name}
+                                </p>
                             </div>
+
                             <button
                                 onClick={() => setSelected(null)}
                                 className="rounded-lg p-2 hover:bg-neutral-100"
@@ -309,97 +342,263 @@ export default function FeePlan() {
                         </div>
 
                         <div className="flex-1 space-y-6 p-6">
-                            <div className="grid grid-cols-2 gap-4 text-sm">
+                            {/* Student Details */}
+                            <div className="grid grid-cols-2 gap-4 rounded-xl border border-neutral-200 p-4 text-sm">
                                 <div>
                                     <p className="text-xs text-neutral-500">Student</p>
                                     <p className="mt-1 font-medium">{selected.student}</p>
                                 </div>
+
                                 <div>
                                     <p className="text-xs text-neutral-500">Academic Year</p>
                                     <p className="mt-1 font-medium">{selected.academic_year}</p>
                                 </div>
+
                                 <div>
                                     <p className="text-xs text-neutral-500">Branch</p>
                                     <p className="mt-1 font-medium">{selected.branch}</p>
                                 </div>
+
                                 <div>
+                                    <p className="text-xs text-neutral-500">Study Year</p>
+                                    <p className="mt-1 font-medium">Year {selected.study_year}</p>
+                                </div>
+
+                                <div className="col-span-2">
                                     <p className="text-xs text-neutral-500">Fee Structure</p>
                                     <p className="mt-1 font-medium">{selected.fee_structure}</p>
                                 </div>
                             </div>
 
-                            <div className="space-y-4">
-                                <h3 className="font-semibold">Semester Breakdown</h3>
+                            {/* Semester List */}
+                            <div className="space-y-3">
+                                <div>
+                                    <h3 className="font-semibold">Semester Breakdown</h3>
+                                    <p className="mt-1 text-xs text-neutral-500">
+                                        Expand a semester to view its fee components and manage overrides.
+                                    </p>
+                                </div>
 
-                                {items.map((item, index) => (
-                                    <div key={item.name} className="space-y-3 rounded-xl border border-neutral-200 p-4">
-                                        <div className="flex items-center justify-between">
-                                            <div>
-                                                <p className="font-medium">Semester {item.semester_no}</p>
-                                                <p className="text-xs text-neutral-500">{item.period}</p>
-                                            </div>
-                                            {item.overridden ? (
-                                                <span className="rounded-full bg-amber-50 px-2.5 py-1 text-xs text-amber-700">
-                                                    Overridden
-                                                </span>
-                                            ) : (
-                                                <span className="rounded-full bg-neutral-100 px-2.5 py-1 text-xs text-neutral-600">
-                                                    Default
-                                                </span>
+                                {items.map((item, index) => {
+                                    const isExpanded =
+                                        expandedSemester === item.name;
+
+                                    const payable =
+                                        (Number(item.amount) || 0) +
+                                        (Number(item.late_fine) || 0);
+
+                                    return (
+                                        <div
+                                            key={item.name}
+                                            className="overflow-hidden rounded-xl border border-neutral-200"
+                                        >
+                                            {/* Semester Header */}
+                                            <button
+                                                type="button"
+                                                onClick={() =>
+                                                    setExpandedSemester(
+                                                        isExpanded ? null : item.name
+                                                    )
+                                                }
+                                                className="flex w-full items-center justify-between gap-3 p-4 text-left transition hover:bg-neutral-50"
+                                            >
+                                                <div>
+                                                    <div className="flex flex-wrap items-center gap-2">
+                                                        <span className="font-semibold">
+                                                            Semester {item.semester_no}
+                                                        </span>
+
+                                                        {item.overridden ? (
+                                                            <span className="rounded-full bg-amber-50 px-2.5 py-1 text-xs text-amber-700">
+                                                                Overridden
+                                                            </span>
+                                                        ) : (
+                                                            <span className="rounded-full bg-neutral-100 px-2.5 py-1 text-xs text-neutral-600">
+                                                                Default
+                                                            </span>
+                                                        )}
+                                                    </div>
+
+                                                    <p className="mt-1 text-xs text-neutral-500">
+                                                        {item.period}
+                                                    </p>
+                                                </div>
+
+                                                <div className="flex items-center gap-3">
+                                                    <span className="text-sm font-semibold">
+                                                        {currency(payable)}
+                                                    </span>
+                                                    {isExpanded ? (
+                                                        <ChevronUp size={18} />
+                                                    ) : (
+                                                        <ChevronDown size={18} />
+                                                    )}
+                                                </div>
+                                            </button>
+
+                                            {/* Expanded Semester Details */}
+                                            {isExpanded && (
+                                                <div className="space-y-4 border-t border-neutral-100 bg-neutral-50/60 p-4">
+                                                    <div>
+                                                        <h4 className="mb-3 text-xs font-semibold uppercase tracking-wide text-neutral-500">
+                                                            Fee Components
+                                                        </h4>
+
+                                                        <div className="grid grid-cols-2 gap-3">
+                                                            {[
+                                                                ["Tuition Fees", item.tuition_fees],
+                                                                ["Development Fees", item.development_fees],
+                                                                ["Library Fees", item.library_fees],
+                                                                ["Fixed Late Fees", item.late_fees],
+                                                            ].map(([label, value]) => (
+                                                                <div
+                                                                    key={String(label)}
+                                                                    className="rounded-lg border border-neutral-200 bg-white p-3"
+                                                                >
+                                                                    <p className="text-xs text-neutral-500">
+                                                                        {label}
+                                                                    </p>
+                                                                    <p className="mt-1 font-medium">
+                                                                        {currency(Number(value) || 0)}
+                                                                    </p>
+                                                                </div>
+                                                            ))}
+                                                        </div>
+                                                    </div>
+
+                                                    <div className="grid grid-cols-2 gap-3">
+                                                        <div className="rounded-lg border border-neutral-200 bg-white p-3">
+                                                            <p className="text-xs text-neutral-500">
+                                                                Due Date
+                                                            </p>
+                                                            <p className="mt-1 font-medium">
+                                                                {item.due_date || "Not configured"}
+                                                            </p>
+                                                        </div>
+
+                                                        <div className="rounded-lg border border-neutral-200 bg-white p-3">
+                                                            <p className="text-xs text-neutral-500">
+                                                                Fine Per Day
+                                                            </p>
+                                                            <p className="mt-1 font-medium">
+                                                                {currency(item.fine_per_day)}
+                                                            </p>
+                                                        </div>
+                                                    </div>
+
+                                                    <div className="space-y-3 rounded-lg border border-neutral-200 bg-white p-4">
+                                                        <h4 className="text-xs font-semibold uppercase tracking-wide text-neutral-500">
+                                                            Fee Management
+                                                        </h4>
+
+                                                        <div className="grid grid-cols-2 gap-3 text-sm">
+                                                            <div>
+                                                                <p className="mb-1 text-xs text-neutral-500">
+                                                                    Default Base Amount
+                                                                </p>
+                                                                <p className="font-medium">
+                                                                    {currency(item.default_amount)}
+                                                                </p>
+                                                            </div>
+
+                                                            <div>
+                                                                <label className="mb-1 block text-xs text-neutral-500">
+                                                                    Current Base Amount (₹)
+                                                                </label>
+                                                                <input
+                                                                    type="number"
+                                                                    min="0"
+                                                                    step="0.01"
+                                                                    value={item.amount}
+                                                                    onChange={e =>
+                                                                        updateItem(index, "amount", e.target.value)
+                                                                    }
+                                                                    className="w-full rounded-lg border border-neutral-200 px-3 py-2 outline-none focus:border-[#8e1b1b]"
+                                                                />
+                                                            </div>
+                                                        </div>
+
+                                                        {Number(item.amount) !== Number(item.default_amount) && (
+                                                            <div>
+                                                                <label className="mb-1 block text-xs text-neutral-500">
+                                                                    Override Reason *
+                                                                </label>
+                                                                <textarea
+                                                                    value={item.override_reason || ""}
+                                                                    onChange={e =>
+                                                                        updateItem(index, "override_reason", e.target.value)
+                                                                    }
+                                                                    rows={2}
+                                                                    placeholder="Explain why this amount is different..."
+                                                                    className="w-full rounded-lg border border-neutral-200 px-3 py-2 text-sm outline-none focus:border-[#8e1b1b]"
+                                                                />
+                                                            </div>
+                                                        )}
+
+                                                        <div className="space-y-2 border-t border-neutral-100 pt-3 text-sm">
+                                                            <div className="flex justify-between">
+                                                                <span className="text-neutral-500">
+                                                                    Accumulated Late Fine ({item.late_days} days)
+                                                                </span>
+                                                                <span className="font-medium">
+                                                                    {currency(item.late_fine)}
+                                                                </span>
+                                                            </div>
+
+                                                            <div className="flex justify-between border-t pt-2">
+                                                                <span className="font-semibold">
+                                                                    Total Payable
+                                                                </span>
+                                                                <span className="text-lg font-semibold text-[#8e1b1b]">
+                                                                    {currency(payable)}
+                                                                </span>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
                                             )}
                                         </div>
-
-                                        <div className="grid grid-cols-2 gap-3 text-sm">
-                                            <div>
-                                                <p className="mb-1 text-xs text-neutral-500">Default amount</p>
-                                                <p className="font-medium">{currency(item.default_amount)}</p>
-                                            </div>
-                                            <div>
-                                                <label className="mb-1 block text-xs text-neutral-500">
-                                                    Current amount (₹)
-                                                </label>
-                                                <input
-                                                    type="number"
-                                                    min="0"
-                                                    step="0.01"
-                                                    value={item.amount}
-                                                    onChange={e => updateItem(index, "amount", e.target.value)}
-                                                    className="w-full rounded-lg border border-neutral-200 px-3 py-2 outline-none focus:border-[#8e1b1b]"
-                                                />
-                                            </div>
-                                        </div>
-
-                                        {Number(item.amount) !== Number(item.default_amount) && (
-                                            <div>
-                                                <label className="mb-1 block text-xs text-neutral-500">
-                                                    Override reason *
-                                                </label>
-                                                <textarea
-                                                    value={item.override_reason || ""}
-                                                    onChange={e => updateItem(index, "override_reason", e.target.value)}
-                                                    rows={2}
-                                                    placeholder="Explain why this amount is different..."
-                                                    className="w-full rounded-lg border border-neutral-200 px-3 py-2 text-sm outline-none focus:border-[#8e1b1b]"
-                                                />
-                                            </div>
-                                        )}
-                                    </div>
-                                ))}
+                                    );
+                                })}
                             </div>
 
-                            <div className="flex items-center justify-between rounded-xl bg-neutral-50 p-4">
-                                <span className="text-sm font-medium">Total Fee</span>
-                                <span className="text-xl font-semibold">{currency(totalAmount)}</span>
+                            {/* Fee Plan Summary */}
+                            <div className="space-y-2 rounded-xl bg-neutral-50 p-4">
+                                <div className="flex items-center justify-between text-sm">
+                                    <span className="text-neutral-600">
+                                        Total Base Fee
+                                    </span>
+                                    <span className="font-medium">
+                                        {currency(totalAmount)}
+                                    </span>
+                                </div>
+
+                                <div className="flex items-center justify-between text-sm">
+                                    <span className="text-neutral-600">
+                                        Total Late Fine
+                                    </span>
+                                    <span className="font-medium">
+                                        {currency(totalPayable - totalAmount)}
+                                    </span>
+                                </div>
+
+                                <div className="flex items-center justify-between border-t border-neutral-200 pt-3">
+                                    <span className="font-semibold">Total Payable</span>
+                                    <span className="text-xl font-semibold text-[#8e1b1b]">
+                                        {currency(totalPayable)}
+                                    </span>
+                                </div>
                             </div>
                         </div>
 
                         <div className="flex justify-end gap-3 border-t px-6 py-4">
                             <button
                                 onClick={() => setSelected(null)}
-                                className="rounded-lg border px-4 py-2 text-sm"
+                                className="rounded-lg border px-4 py-2 text-sm hover:bg-neutral-50"
                             >
                                 Close
                             </button>
+
                             <button
                                 onClick={savePlan}
                                 disabled={saving}

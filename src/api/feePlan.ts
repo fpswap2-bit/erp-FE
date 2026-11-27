@@ -7,10 +7,25 @@ export interface FeePlanItem {
     name: string;
     semester_no: number;
     period: string;
+
+    // Existing amounts and overrides
     default_amount: number;
     amount: number;
     overridden: number;
     override_reason: string | null;
+
+    // Fee Structure breakdown
+    tuition_fees: number;
+    development_fees: number;
+    library_fees: number;
+    late_fees: number;
+
+    // Late fee configuration and calculation
+    due_date: string | null;
+    fine_per_day: number;
+    late_days: number;
+    late_fine: number;
+    total_payable: number;
 }
 
 export interface FeePlan {
