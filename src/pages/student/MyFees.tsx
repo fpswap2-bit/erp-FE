@@ -216,12 +216,12 @@ export default function MyFees() {
                         </div>
                     </div>
 
-                    <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+                    <div className="grid gap-4 sm:grid-cols-1 xl:grid-cols-3">
                         {plan.items.map((item) => (
                             <Card
                                 key={item.semester_no}
                                 onClick={() => setSelected({ plan, item })}
-                                className="group cursor-pointer rounded-2xl border border-neutral-200 bg-white shadow-sm transition-all hover:-translate-y-0.5 hover:border-[#8e1b1b]/40 hover:shadow-md"
+                                className="group cursor-pointer rounded-2xl shadow-sm transition-all hover:-translate-y-0.5 hover:border-[#8e1b1b]/40 hover:shadow-md"
                             >
                                 <CardContent className="p-5">
                                     <div className="flex items-start justify-between gap-3">
@@ -268,7 +268,7 @@ export default function MyFees() {
                 open={!!selected}
                 onOpenChange={(open) => !open && setSelected(null)}
             >
-                <DialogContent className="max-h-[85vh] w-[calc(100%-2rem)] max-w-lg overflow-y-auto rounded-2xl sm:max-w-none md:w-[66vw]">
+                <DialogContent className="max-h-[85vh] w-[calc(100%-2rem)]  max-w-lg overflow-y-auto rounded-2xl sm:max-w-none md:w-[66vw]">
                     {selected && (
                         <>
                             <DialogHeader>
@@ -420,8 +420,8 @@ export default function MyFees() {
                                     {selected.item.payment?.status !== "Verified" &&
                                         selected.item.payment?.status !== "Pending Verification" && (
                                             <Button
+                                                variant="default"
                                                 onClick={handlePayment}
-                                                className="bg-[#8e1b1b] hover:bg-[#741515]"
                                             >
                                                 Pay Fees
                                                 <ArrowRight className="ml-2 h-4 w-4" />
@@ -449,7 +449,7 @@ function PageHeading() {
             </h1>
 
             <p className="mt-3 text-base text-neutral-500">
-                View your semester-wise fee details, payment status and outstanding dues.
+                View your semester wise fee details, payment status and outstanding dues.
             </p>
         </div>
     );

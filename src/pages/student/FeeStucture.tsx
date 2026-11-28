@@ -13,7 +13,7 @@ const formatAmount = (value?: number | null) =>
     });
 
 const planLabel = (plan: MyFeePlan) =>
-    `${plan.academic_year} (Year ${plan.study_year})`;
+    `${plan.academic_year}`;
 
 export default function StudentFeeStructure() {
     const [data, setData] = useState<MyFeeOverview | null>(null);
@@ -130,10 +130,7 @@ export default function StudentFeeStructure() {
                                 label="Academic Year"
                                 value={plan.academic_year}
                             />
-                            <Detail
-                                label="Study Year"
-                                value={`Year ${plan.study_year}`}
-                            />
+  
                             <Detail
                                 label="Total Payable"
                                 value={formatAmount(plan.total_amount)}
@@ -181,18 +178,6 @@ export default function StudentFeeStructure() {
                                                     {item.period || "—"}
                                                 </td>
                                                 <td className="py-3 text-right">
-                                                    {item.overridden ? (
-                                                        <>
-                                                            <span className="mr-2 text-xs text-neutral-400 line-through">
-                                                                {formatAmount(
-                                                                    item.default_amount
-                                                                )}
-                                                            </span>
-                                                            <span className="mr-2 rounded-full bg-[#fff6e5] px-2 py-0.5 text-xs font-semibold text-[#8a5a00]">
-                                                                Adjusted
-                                                            </span>
-                                                        </>
-                                                    ) : null}
                                                     <span className="font-semibold text-gray-900">
                                                         {formatAmount(
                                                             item.amount
@@ -219,62 +204,6 @@ export default function StudentFeeStructure() {
                             </div>
                         )}
                     </div>
-
-                    {/* Fee structure the plan is based on
-                    <div className="rounded-md border border-[#e8e2df] bg-white p-5 sm:p-6">
-                        <h2 className="mb-2 font-serif text-xl font-bold">
-                            Fee Structure
-                        </h2>
-                        <p className="mb-5 text-sm text-neutral-500">
-                            The standard fees for your branch and year. Your plan
-                            above is based on this and may include adjustments.
-                        </p>
-
-                        {plan.structure ? (
-                            <div className="grid grid-cols-2 gap-5 sm:grid-cols-3">
-                                <Detail
-                                    label="Branch"
-                                    value={plan.structure.branch}
-                                />
-                                <Detail
-                                    label="Academic Year"
-                                    value={plan.structure.academic_year}
-                                />
-                                <Detail
-                                    label="Study Year"
-                                    value={`Year ${plan.structure.study_year}`}
-                                />
-                                <Detail
-                                    label="Odd Semester (Jul–Dec)"
-                                    value={formatAmount(
-                                        plan.structure.odd_semester_fee
-                                    )}
-                                    strong
-                                />
-                                <Detail
-                                    label="Even Semester (Jan–Jun)"
-                                    value={formatAmount(
-                                        plan.structure.even_semester_fee
-                                    )}
-                                    strong
-                                />
-                                <Detail
-                                    label="Full Year"
-                                    value={formatAmount(
-                                        Number(plan.structure.odd_semester_fee) +
-                                            Number(
-                                                plan.structure.even_semester_fee
-                                            )
-                                    )}
-                                    strong
-                                />
-                            </div>
-                        ) : (
-                            <p className="text-sm text-neutral-500">
-                                The fee structure for this plan is not available.
-                            </p>
-                        )}
-                    </div> */}
                 </>
             )}
         </section>

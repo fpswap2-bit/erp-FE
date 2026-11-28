@@ -66,7 +66,15 @@ export const getFeePlan = async (name: string) => {
 
 export const updateFeePlan = async (
     name: string,
-    items: Pick<FeePlanItem, "name" | "amount" | "override_reason">[]
+    items: Pick<
+        FeePlanItem,
+        | "name"
+        | "override_reason"
+        | "tuition_fees"
+        | "development_fees"
+        | "library_fees"
+        | "late_fees"
+    >[]
 ) => {
     const { data } = await api.post(METHOD + "update_fee_plan", {
         name,
