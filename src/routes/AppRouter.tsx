@@ -22,6 +22,7 @@ import Receipts from "@/pages/student/Receipts";
 import ReceiptDetail from "@/pages/student/ReceiptDetail";
 import PayFees from "@/pages/student/PayFees";
 import UserProfile from "@/pages/common/UserProfile";
+import MyFees from "@/pages/student/MyFees";
 
 function HomeRedirect() {
     const { isAuthenticated, isLoading, roles } = useAuthStore();
@@ -64,6 +65,7 @@ export default function AppRouter() {
             <Route index element={<StudentHome />} />
             <Route path="enrollment" element={<EnrollmentForm />} />
             <Route path="fee-structure" element={<StudentFeeStructure />} />
+            <Route path="fees" element={<MyFees />} />
             <Route path="pay-fees" element={<PayFees />} />
             <Route path="receipts" element={<Receipts />} />
             <Route path="receipts/:name" element={<ReceiptDetail />} />

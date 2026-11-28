@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import {
     CheckCircle2,
     Clock,
@@ -24,12 +25,15 @@ function formatAmount(value: number) {
 }
 
 export default function PayFees() {
+    const [searchParams] = useSearchParams();
+    const requestedPlan = searchParams.get("fee_plan") || "";
+    const requestedSemester = searchParams.get("semester") || "";
     const [context, setContext] = useState<StudentPaymentContext | null>(null);
     const [settings, setSettings] = useState<StudentPaymentSettings | null>(null);
     const [loading, setLoading] = useState(true);
     const [submitting, setSubmitting] = useState(false);
 
-    const [semester, setSemester] = useState("");
+    const [semester, setSemester] = useState(requestedSemester);
     const [transactionId, setTransactionId] = useState("");
     const [file, setFile] = useState<File | null>(null);
 
@@ -72,6 +76,10 @@ export default function PayFees() {
         [context, semester],
     );
 
+    const planMismatch = Boolean(
+        requestedPlan && context?.fee_plan.name !== requestedPlan,
+    );
+
     const availableItems =
         context?.fee_plan.items.filter(
             (item) => !item.status || item.status === "Rejected",
@@ -103,6 +111,11 @@ export default function PayFees() {
         e.preventDefault();
         setError("");
         setSuccess("");
+
+        if (requestedPlan && context?.fee_plan.name !== requestedPlan) {
+            setError("The requested fee plan is not available. Please return to My Fees and try again.");
+            return;
+        }
 
         if (!semester || !selectedItem) {
             setError("Please select a semester.");
@@ -206,9 +219,9 @@ export default function PayFees() {
                 </p>
             </div>
 
-            {error && (
+            {(error || planMismatch) && (
                 <div className="mb-5 rounded-md border border-red-200 bg-red-50 p-3 text-sm text-red-700">
-                    {error}
+                    {error || "The requested fee plan is not available. Please return to My Fees and try again."}
                 </div>
             )}
 
@@ -264,10 +277,6 @@ export default function PayFees() {
                             value={context.fee_plan.name}
                         />
 
-                        <ReadOnlyField
-                            label="Study Year"
-                            value={`Year ${context.fee_plan.study_year}`}
-                        />
                     </div>
 
                     <form onSubmit={handleSubmit} className="space-y-5">
@@ -388,7 +397,7 @@ export default function PayFees() {
 
                         <button
                             type="submit"
-                            disabled={submitting || availableItems.length === 0}
+                            disabled={submitting || availableItems.length === 0 || planMismatch}
                             className="w-full rounded-md bg-[#8e1b1b] px-5 py-3 text-sm font-semibold text-white hover:bg-[#741515] disabled:cursor-not-allowed disabled:opacity-50"
                         >
                             {submitting
@@ -481,7 +490,7 @@ function ReadOnlyField({
     return (
         <div className="min-w-0">
             <p className="mb-1 text-xs text-neutral-500">{label}</p>
-            <p className="break-words text-sm font-semibold text-gray-900">
+            <p className="wrap-break-word text-sm font-semibold text-gray-900">
                 {value || "—"}
             </p>
         </div>

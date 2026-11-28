@@ -1,4 +1,3 @@
-
 import api from "./axios";
 
 const METHOD = "/api/method/surabhierp.api.fee_plan.";
@@ -34,14 +33,16 @@ export interface FeePlan {
     student_name: string;
     enrollment_number: string;
     academic_year: string;
-    study_year: string;
     branch: string;
     fee_structure: string;
     total_amount: number;
     modified?: string;
 }
 
-export interface FeePlanDetails extends Omit<FeePlan, "student_name" | "enrollment_number" | "modified"> {
+export interface FeePlanDetails extends Omit<
+    FeePlan,
+    "student_name" | "enrollment_number" | "modified"
+> {
     items: FeePlanItem[];
 }
 
@@ -49,7 +50,6 @@ export const getFeePlans = async (params: {
     search?: string;
     academic_year?: string;
     branch?: string;
-    study_year?: string;
     start?: number;
     page_length?: number;
 }) => {

@@ -12,21 +12,21 @@ const services = [
     {
         title: "Registration",
         description:
-            "Complete your student Registration form and required details.",
+            "Complete your student registration form and required details.",
         icon: ClipboardList,
         to: "/student/enrollment",
     },
     {
-        title: "Fees",
+        title: "My Fees",
         description:
-            "View your academic fees.",
+            "View semester-wise fee details, due dates and payment status.",
         icon: Layers,
-        to: "/student/fee-structure",
+        to: "/student/fees",
     },
     {
         title: "Pay Fees",
         description:
-            "Pay academic fees and track payment progress.",
+            "Continue or submit a fee payment.",
         icon: CreditCard,
         to: "/student/pay-fees",
     },
@@ -49,25 +49,27 @@ const services = [
 export default function StudentHome() {
     return (
         <section>
-    <div className="mb-10 max-w-2xl">
-        <p className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-[#1a237e]">
-            Student Services
-        </p>
+            <div className="mb-10 max-w-2xl">
+                <p className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-[#1a237e]">
+                    Student Services
+                </p>
 
-        <h1 className="font-serif text-3xl font-bold leading-tight tracking-tight text-gray-900 sm:text-5xl">
-            Your academic services, all in one place.
-        </h1>
+                <h1 className="font-serif text-3xl font-bold leading-tight tracking-tight text-gray-900 sm:text-5xl">
+                    Your academic services, all in one place.
+                </h1>
 
-        <p className="mt-4 text-base text-gray-600">Choose a service below to continue.</p>
-    </div>
+                <p className="mt-4 text-base text-gray-600">
+                    Choose a service below to continue.
+                </p>
+            </div>
 
-    <div className="rounded-[40px] border-2 border-t-[6px] bg-white border-l-4 border-neutral-600 p-6 sm:p-10">
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {services.map((service) => (
-                <ServiceCard key={service.title} {...service} />
-            ))}
-        </div>
-    </div>
-</section>
+            <div className="rounded-[40px] border-2 border-t-[6px] border-neutral-600 bg-white p-6 sm:p-10">
+                <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                    {services.map((service) => (
+                        <ServiceCard key={service.title} {...service} />
+                    ))}
+                </div>
+            </div>
+        </section>
     );
 }

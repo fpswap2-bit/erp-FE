@@ -2,12 +2,22 @@ import api from "./axios";
 
 const METHOD = "/api/method/surabhierp.api.fee_structure.";
 
+export interface SemesterFeeItem {
+    name?: string;
+    semester: number;
+    tuition_fees: number;
+    development_fees: number;
+    library_fees: number;
+    late_fees: number;
+    due_date: string | null;
+    fine_per_day: number;
+}
+
 export interface FeeStructureData {
     branch: string;
     academic_year: string;
     study_year: string;
-    odd_semester_fee: number;
-    even_semester_fee: number;
+    semester_fees: SemesterFeeItem[];
 }
 
 export interface FeeStructureOptions {
@@ -40,7 +50,12 @@ export const getFeeStructureOptions = () =>
 
 export const createFeeStructure = (payload: FeeStructureData) =>
     api.post(METHOD + "create_fee_structure", { data: payload })
-        .then(({ data }) => data.message as Pick<FeeStructure, "name" | "branch" | "academic_year" | "study_year">);
+        .then(({ data }) =>
+            data.message as Pick<
+                FeeStructure,
+                "name" | "branch" | "academic_year" | "study_year"
+            >
+        );
 
 export const getFeeStructures = (filters: FeeStructureFilters) =>
     api.get(METHOD + "get_fee_structures", { params: filters })
