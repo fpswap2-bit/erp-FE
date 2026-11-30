@@ -5,7 +5,7 @@ import { ArrowLeft, Printer } from "lucide-react";
 import { feeReceiptApi, type FeeReceiptDetails } from "@/api/feeReceipt";
 import { Button } from "@/components/ui/button";
 import { exportElementToA4Pdf } from "@/lib/snapshot";
-
+import logo from "@/assets/logo.svg";
 function formatAmount(value: number) {
     return Number(value || 0).toLocaleString("en-IN", {
         style: "currency",
@@ -174,9 +174,9 @@ export default function ReceiptDetail() {
                 {/* Receipt header */}
                 <div className="relative border-b-2 border-[#8e1b1b] px-16 pb-6 text-center">
                     <img
-                        src="/logo.svg"
+                        src={logo}
                         alt="Surabhi Institute"
-                        className="absolute left-0 top-0 h-24 w-40 object-contain"
+                        className="absolute left-0 top-0 h-12 w-40 object-contain"
                     />
 
                     <p className="text-xs font-bold uppercase tracking-[0.25em] text-[#8e1b1b]">
@@ -248,7 +248,63 @@ export default function ReceiptDetail() {
                         />
                     </div>
                 </div>
+                {/* Fee particulars */}
+<div className="mb-8">
+    <SectionHeading>Fee Particulars</SectionHeading>
 
+    <div className="mt-4 overflow-hidden rounded-md border border-[#e8e2df]">
+        <table className="w-full text-sm">
+            <thead className="bg-[#faf9f8] text-xs uppercase tracking-wider text-neutral-500">
+                <tr>
+                    <th className="px-4 py-3 text-left font-semibold">
+                        Description
+                    </th>
+                    <th className="px-4 py-3 text-right font-semibold">
+                        Amount
+                    </th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {receipt.items?.length ? (
+                    receipt.items.map((item, index) => (
+                        <tr
+                            key={index}
+                            className="border-t border-[#eeeae7]"
+                        >
+                            <td className="px-4 py-3 text-gray-700">
+                                {item.fee_head}
+                            </td>
+                            <td className="px-4 py-3 text-right font-medium text-gray-900">
+                                {formatAmount(item.amount)}
+                            </td>
+                        </tr>
+                    ))
+                ) : (
+                    <tr>
+                        <td
+                            colSpan={2}
+                            className="px-4 py-5 text-center text-sm text-neutral-500"
+                        >
+                            Fee particulars are unavailable.
+                        </td>
+                    </tr>
+                )}
+            </tbody>
+
+            <tfoot className="border-t-2 border-[#8e1b1b] bg-[#faf9f8]">
+                <tr>
+                    <td className="px-4 py-4 font-bold text-gray-900">
+                        Total Amount
+                    </td>
+                    <td className="px-4 py-4 text-right font-bold text-[#8e1b1b]">
+                        {formatAmount(receipt.amount)}
+                    </td>
+                </tr>
+            </tfoot>
+        </table>
+    </div>
+</div>
                 {/* Amount */}
                 <div className="mb-8 rounded-md border border-[#e8e2df] bg-[#faf9f8] p-5">
                     <p className="text-xs font-bold uppercase tracking-wider text-neutral-500">
@@ -266,7 +322,7 @@ export default function ReceiptDetail() {
                         <img
                             src={receipt.payment_screenshot}
                             alt="Payment proof"
-                            className="mt-4 max-h-[320px] max-w-full rounded-md border border-[#e8e2df] object-contain"
+                            className="mt-4 max-h-80 max-w-full rounded-md border border-[#e8e2df] object-contain"
                         />
                     </div>
                 )}

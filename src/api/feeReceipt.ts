@@ -1,7 +1,11 @@
-
 import api from "./axios";
 
 const METHOD = "/api/method/surabhierp.api.fee_receipt.";
+
+export interface FeeReceiptItem {
+    fee_head: string;
+    amount: number;
+}
 
 export interface FeeReceipt {
     name: string;
@@ -20,6 +24,7 @@ export interface FeeReceiptDetails extends FeeReceipt {
     payment_screenshot: string | null;
     academic_year: string | null;
     branch: string | null;
+    items: FeeReceiptItem[];
 }
 
 export const feeReceiptApi = {
