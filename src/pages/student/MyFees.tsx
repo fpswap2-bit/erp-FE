@@ -261,7 +261,7 @@ export default function MyFees() {
                             </Card>
                         ))}
                     </div>
-                </div>
+                </div> 
             ))}
 
             <Dialog

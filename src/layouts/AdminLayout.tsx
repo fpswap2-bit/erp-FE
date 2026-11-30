@@ -1,10 +1,7 @@
-import PortalLayout from "./PortalLayout";
+import PortalLayout from "@/layouts/PortalLayout";
 
 export default function AdminLayout() {
     return (
-        <PortalLayout
-            subtitle="Administration"
-            homePath="/admin"
-        />
+        <PortalLayout/>
     );
 }

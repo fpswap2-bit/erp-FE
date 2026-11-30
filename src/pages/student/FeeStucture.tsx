@@ -13,7 +13,7 @@ const formatAmount = (value?: number | null) =>
     });
 
 const planLabel = (plan: MyFeePlan) =>
-    `${plan.academic_year} (Year ${plan.study_year})`;
+    `${plan.academic_year}`;
 
 export default function StudentFeeStructure() {
     const [data, setData] = useState<MyFeeOverview | null>(null);
@@ -129,10 +129,6 @@ export default function StudentFeeStructure() {
                             <Detail
                                 label="Academic Year"
                                 value={plan.academic_year}
-                            />
-                            <Detail
-                                label="Study Year"
-                                value={`Year ${plan.study_year}`}
                             />
                             <Detail
                                 label="Total Payable"
@@ -302,7 +298,7 @@ function Detail({
         <div className="min-w-0">
             <p className="mb-1 text-xs text-neutral-500">{label}</p>
             <p
-                className={`break-words text-sm ${
+                className={`wrap-break-word text-sm ${
                     strong
                         ? "font-bold text-gray-900"
                         : "font-medium text-[#55504d]"

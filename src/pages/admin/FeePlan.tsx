@@ -491,8 +491,8 @@ return (
 
                                                         {Number(item.amount) !== Number(item.default_amount) && (
                                                             <div>
-                                                                <label className="mb-1 block text-xs text-neutral-500">
-                                                                    Override Reason *
+                                                                <label className="mb-1 block text-xs text-red-600">
+                                                                    (Mandatory) Override Reason
                                                                 </label>
                                                                 <textarea
                                                                     value={item.override_reason || ""}
@@ -501,7 +501,7 @@ return (
                                                                     }
                                                                     rows={2}
                                                                     placeholder="Explain why this amount is different..."
-                                                                    className="w-full rounded-lg border border-neutral-200 px-3 py-2 text-sm outline-none focus:border-[#8e1b1b]"
+                                                                    className="w-full rounded-lg border border-neutral-200 bg-amber-100 px-3 py-2 text-sm outline-none focus:border-[#8e1b1b]"
                                                                 />
                                                             </div>
                                                         )}
