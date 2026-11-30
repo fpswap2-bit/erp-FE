@@ -1,8 +1,5 @@
-// layouts/StudentLayout.tsx
-import PortalLayout from "./PortalLayout";
+import PortalLayout from "@/layouts/PortalLayout";
 
 export default function StudentLayout() {
-    return <PortalLayout 
-    subtitle="Student Portal"
-     homePath="/student" />;
+    return <PortalLayout />;
 }

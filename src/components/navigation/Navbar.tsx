@@ -1,133 +1,180 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, NavLink, useNavigate } from "react-router-dom";
-import { LogOut, Menu, X } from "lucide-react";
+import {
+    Home,
+    FileText,
+    Wallet,
+    CreditCard,
+    Receipt,
+    User,
+    Landmark,
+    Menu,
+    X,
+    LogOut,
+} from "lucide-react";
+
 import { useAuthStore } from "@/store/authStore";
 import { ADMIN_ROLES, getPortalPath } from "@/routes/portal";
-import logo from "@/assets/logo.svg"
-import { Button } from "../ui/button";
+import logo from "@/assets/logo.svg";
+import logo2 from "@/assets/logo2.png"
 
+interface NavbarProps {
+    collapsed: boolean;
+}
 
 const STUDENT_LINKS = [
-    { label: "Home", to: "/student", end: true },
-    { label: "SDF", to: "/student/enrollment" },
-    { label: "Fee Structure", to: "/student/fee-structure" },
-    { label: "Pay Fees", to: "/student/pay-fees" },
-    { label: "Receipts", to: "/student/receipts" },
-    { label: "Profile", to: "/student/profile" },
+    { label: "Home", to: "/student", icon: Home, end: true },
+    { label: "SDF", to: "/student/enrollment", icon: FileText },
+    { label: "Fee Structure", to: "/student/fee-structure", icon: Wallet },
+    { label: "Pay Fees", to: "/student/pay-fees", icon: CreditCard },
+    { label: "Receipts", to: "/student/receipts", icon: Receipt },
+    { label: "Profile", to: "/student/profile", icon: User },
 ];
 
 const ADMIN_LINKS = [
-    { label: "Home", to: "/admin", end: true },
-    { label: "Enrollment", to: "/admin/enrollment-records" },
-    { label: "Fee Plan", to: "/admin/fee-plan" },
-    { label: "Fee Structure", to: "/admin/fee-structure" },
-    { label: "Fees Record", to: "/admin/fee-payment" },
-    { label: "Bank Details", to: "/admin/bank-account" },
-    { label: "Profile", to: "/admin/profile" },
-
+    { label: "Home", to: "/admin", icon: Home, end: true },
+    { label: "Enrollment", to: "/admin/enrollment-records", icon: FileText },
+    { label: "Fee Plan", to: "/admin/fee-plan", icon: Wallet },
+    { label: "Fee Structure", to: "/admin/fee-structure", icon: CreditCard },
+    { label: "Fees Record", to: "/admin/fee-payment", icon: Receipt },
+    { label: "Bank Details", to: "/admin/bank-account", icon: Landmark },
+    { label: "Profile", to: "/admin/profile", icon: User },
 ];
 
-export default function Navbar() {
+export default function Navbar({ collapsed }: NavbarProps) {
     const { isAuthenticated, roles, logout } = useAuthStore();
     const navigate = useNavigate();
-    const [open, setOpen] = useState(false);
 
-    const isAdmin = (roles ?? []).some((r: string) => (ADMIN_ROLES as string[]).includes(r));
-    const links = isAuthenticated ? (isAdmin ? ADMIN_LINKS : STUDENT_LINKS) : [];
-    // const displayName = fullName || user || "";
-    // const initial = (displayName.trim().charAt(0) || "S").toUpperCase();
+    const [mobileOpen, setMobileOpen] = useState(false);
 
+    const isAdmin = (roles ?? []).some((r: string) =>
+        (ADMIN_ROLES as string[]).includes(r)
+    );
+
+    const links = isAdmin ? ADMIN_LINKS : STUDENT_LINKS;
+
+    useEffect(() => {
+        setMobileOpen(false);
+    }, [location.pathname]);
 
     const handleLogout = async () => {
-        setOpen(false);
+        setMobileOpen(false);
         await logout?.();
         navigate("/login", { replace: true });
     };
-    
 
     const linkClass = ({ isActive }: { isActive: boolean }) =>
-        `rounded-md px-3 py-2 text-sm font-semibold transition ${
+        `group flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors
+        ${
             isActive
-                ? "bg-[#f6f1ec] text-[#1a237e]"
-                : "text-neutral-600 hover:bg-neutral-100 hover:text-[#1a237e]"
+                ? "bg-[#8e1b1b]/10 text-[#8e1b1b]"
+                : "text-neutral-600 hover:bg-neutral-100 hover:text-[#8e1b1b]"
         }`;
 
-    return (
-        <header className="sticky top-0 z-30 border-b border-neutral-200 bg-white/70 backdrop-blur">
-            <div className="mx-auto flex h-12 max-w-6xl items-center justify-between  px-4">
-                <Link
-                    to={isAuthenticated ? getPortalPath(roles) : "/login"}
-                    className="flex shrink-0 items-center"
-                >
-                    <img src= {logo} alt="Surabhi Group of Institutions" className="h-6" />
-                </Link>
+    if (!isAuthenticated) return null;
 
-                {/* Desktop links */}
-                <nav className="hidden items-center gap-7 lg:flex">
-                    {links.map((l) => (
-                        <NavLink key={l.to} to={l.to} end={l.end} className={linkClass}>
-                            {l.label}
+    return (
+        <>
+            {/* Mobile overlay */}
+            {mobileOpen && (
+                <div
+                    className="fixed inset-0 z-40 bg-black/30 lg:hidden"
+                    onClick={() => setMobileOpen(false)}
+                />
+            )}
+
+            {/* Mobile toggle */}
+            <button
+                onClick={() => setMobileOpen(true)}
+                className="fixed left-4 top-2 z-30 rounded-md bg-white p-2 text-neutral-600 shadow lg:hidden"
+                aria-label="Open navigation"
+            >
+                <Menu size={20} />
+            </button>
+
+            {/* Sidebar */}
+            <aside
+                className={`
+                    fixed inset-y-0 left-0 z-50 flex flex-col
+                    border-r border-neutral-200 bg-white
+                    transition-all duration-300 ease-in-out
+                    lg:relative lg:z-20 lg:translate-x-0
+                    ${collapsed ? "lg:w-19" : "lg:w-64"}
+                    ${mobileOpen ? "translate-x-0 w-64" : "-translate-x-full w-64"}
+                `}
+            >
+                {/* Brand */}
+                <div className="flex h-12 shrink-0 items-center justify-between border-b border-neutral-100 px-4">
+                    {!collapsed && (
+                        <Link to={getPortalPath(roles)}>
+                            <img
+                                src={logo}
+                                alt="Surabhi Group of Institutions"
+                                className="h-6 "
+                            />
+                        </Link>
+                    )}
+
+                    {collapsed && (
+                        <Link to={getPortalPath(roles)} className="hidden lg:block mx-auto">
+                            <img
+                                src = {logo2}
+                                alt="Surabhi Group"
+                                className="h-6"
+                            />
+                        </Link>
+                    )}
+
+                    <button
+                        onClick={() => setMobileOpen(false)}
+                        className="rounded-md p-2 text-neutral-500 hover:bg-neutral-100 lg:hidden"
+                    >
+                        <X size={19} />
+                    </button>
+                </div>
+
+                {/* Navigation */}
+                <nav className="flex-1 space-y-1 overflow-y-auto px-3 py-5">
+                    <p
+                        className={`mb-3 px-3 text-[11px] font-semibold uppercase tracking-wider text-neutral-400 ${
+                            collapsed ? "lg:hidden" : ""
+                        }`}
+                    >
+                        {isAdmin ? "Administration" : "Student Portal"}
+                    </p>
+
+                    {links.map(({ label, to, icon: Icon, end }) => (
+                        <NavLink
+                            key={to}
+                            to={to}
+                            end={end}
+                            title={collapsed ? label : undefined}
+                            onClick={() => setMobileOpen(false)}
+                            className={linkClass}
+                        >
+                            <Icon size={19} className="shrink-0" />
+
+                            <span className={collapsed ? "lg:hidden" : ""}>
+                                {label}
+                            </span>
                         </NavLink>
                     ))}
                 </nav>
 
-                <div className="flex items-center gap-6">
-                    {isAuthenticated && (
-                        <>
-                        {/* <span
-                        title={displayName}
-                        className="flex h-10 w-10 items-center justify-center rounded-full bg-emerald-100 font-medium text-emerald-800">
-                            {initial}
-                        </span> */}
-
-                            <Button
-                               variant='destructive'
-                                onClick={handleLogout}
-                                className="hidden items-center gap-1.5 rounded-md border border-neutral-300 px-3 py-2 text-sm font-semibold text-[#8e1b1b] transition hover:bg-[#8e1b1b] hover:text-white lg:flex"
-                            >
-                                <LogOut className="h-4 w-4" />
-                                Logout
-                            </Button>
-
-                            <Button
-                                variant="outline"
-                                aria-label="Toggle menu"
-                                onClick={() => setOpen((o) => !o)}
-                                className="rounded-md p-2 text-neutral-700 hover:bg-neutral-100 lg:hidden"
-                            >
-                                {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-                            </Button>
-                        </>
-                    )}
-                </div>
-            </div>
-
-            {/* Mobile menu */}
-            {isAuthenticated && open && (
-                <nav className="border-t border-neutral-200 bg-white px-4 py-3 lg:hidden">
-                    <div className="flex flex-col gap-1">
-                        {links.map((l) => (
-                            <NavLink
-                                key={l.to}
-                                to={l.to}
-                                end={l.end}
-                                onClick={() => setOpen(false)}
-                                className={linkClass}
-                            >
-                                {l.label}
-                            </NavLink>
-                        ))}
-                        <Button
-                            variant="outline"
-                            onClick={handleLogout}
-                            className="mt-1 flex items-center gap-2 rounded-md px-3 py-2 text-left text-sm font-semibold text-[#8e1b1b] hover:bg-neutral-100"
-                        >
-                            <LogOut className="h-4 w-4" />
+                {/* Logout */}
+                <div className="shrink-0 border-t border-neutral-100 p-3">
+                    <button
+                        onClick={handleLogout}
+                        title={collapsed ? "Logout" : undefined}
+                        className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-neutral-600 transition hover:bg-red-50 hover:text-[#8e1b1b]"
+                    >
+                        <LogOut size={19} className="shrink-0" />
+                        <span className={collapsed ? "lg:hidden" : ""}>
                             Logout
-                        </Button>
-                    </div>
-                </nav>
-            )}
-        </header>
+                        </span>
+                    </button>
+                </div>
+            </aside>
+        </>
     );
 }
