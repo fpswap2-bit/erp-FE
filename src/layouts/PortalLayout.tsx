@@ -1,11 +1,7 @@
 import { useState } from "react";
 import { Outlet, useLocation } from "react-router-dom";
-import {
-    PanelLeftClose,
-    PanelLeftOpen,
-    ChevronRight,
-} from "lucide-react";
-
+import {PanelLeftClose,PanelLeftOpen,ChevronRight,} from "lucide-react";
+import { Button } from "@/components/ui/button";
 import Navbar from "@/components/navigation/Navbar";
 import Footer from "@/components/navigation/Footer";
 import { useAuthStore } from "@/store/authStore";
@@ -48,26 +44,26 @@ export default function PortalLayout() {
     )?.label ?? "Home";
 
     return (
-        <div className="flex h-screen w-full overflow-hidden bg-amber-100/10">
+        <div className="flex h-screen w-full overflow-hidden bg-white">
 
             <Navbar collapsed={collapsed} />
 
             <div className="flex min-w-0 flex-1 flex-col">
 
                 {/* Topbar */}
-                <header className="z-10 flex h-12 shrink-0 items-center justify-between border-b border-neutral-200 bg-white px-4 sm:px-6">
+                <header className="z-10 flex h-12 shrink-0 items-center justify-between border-b border-neutral-200 shadow-lg backdrop-blur-md px-4 sm:px-6">
 
                     <div className="flex items-center gap-4">
 
-                        <button
+                        <Button
                             onClick={() => setCollapsed(prev => !prev)}
-                            className="rounded-md p-2 text-neutral-500 transition hover:bg-neutral-100 hover:text-[#8e1b1b]"
+                            variant="default"
                         >
                             {collapsed
                                 ? <PanelLeftOpen size={20} />
                                 : <PanelLeftClose size={20} />
                             }
-                        </button>
+                        </Button>
 
                         <div className="flex items-center gap-2 text-sm">
                             <span className="text-neutral-400">

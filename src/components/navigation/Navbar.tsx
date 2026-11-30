@@ -1,18 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, NavLink, useNavigate } from "react-router-dom";
-import {
-    Home,
-    FileText,
-    Wallet,
-    CreditCard,
-    Receipt,
-    User,
-    Landmark,
-    Menu,
-    X,
-    LogOut,
-} from "lucide-react";
-
+import {Home,FileText,Wallet,CreditCard,Receipt,User,Landmark,Menu,X,LogOut,} from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { useAuthStore } from "@/store/authStore";
 import { ADMIN_ROLES, getPortalPath } from "@/routes/portal";
 import logo from "@/assets/logo.svg";
@@ -162,17 +151,18 @@ export default function Navbar({ collapsed }: NavbarProps) {
                 </nav>
 
                 {/* Logout */}
-                <div className="shrink-0 border-t border-neutral-100 p-3">
-                    <button
+                <div className="shrink-0 border-t border-neutral-100 p-1.5">
+                    <Button
                         onClick={handleLogout}
+                        variant="default"
                         title={collapsed ? "Logout" : undefined}
-                        className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-neutral-600 transition hover:bg-red-50 hover:text-[#8e1b1b]"
+                        className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-neutral-600 transition"
                     >
                         <LogOut size={19} className="shrink-0" />
                         <span className={collapsed ? "lg:hidden" : ""}>
                             Logout
                         </span>
-                    </button>
+                    </Button>
                 </div>
             </aside>
         </>

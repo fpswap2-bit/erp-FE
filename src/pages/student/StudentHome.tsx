@@ -63,7 +63,7 @@ export default function StudentHome() {
                 </p>
             </div>
 
-            <div className="rounded-[40px] border-neutral-600 bg-white p-6 sm:p-10">
+            <div className="rounded-[40px] border-neutral-600 bg-lime-500/10 p-6 sm:p-10">
                 <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
                     {services.map((service) => (
                         <ServiceCard key={service.title} {...service} />

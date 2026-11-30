@@ -14,7 +14,6 @@ const formatAmount = (value?: number | null) =>
 
 const planLabel = (plan: MyFeePlan) =>
     `${plan.academic_year}`;
-    `${plan.academic_year}`;
 
 export default function StudentFeeStructure() {
     const [data, setData] = useState<MyFeeOverview | null>(null);
