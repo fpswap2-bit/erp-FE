@@ -33,9 +33,13 @@ export default defineConfig({
     // Dev server proxy
     server: {
         proxy: backendProxy,
+        host: true,
+        port: 5173,
     },
     // Production preview proxy
     preview: {
         proxy: backendProxy,
+        host: true,
+        port: 4173,
     },
 });
