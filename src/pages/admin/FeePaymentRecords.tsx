@@ -109,36 +109,6 @@ export default function FeePaymentRecords() {
                 <p className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-[#1a237e]">
                     Accounts Management
                 </p>
-                <h1 className="font-serif text-3xl font-bold leading-tight text-gray-900 sm:text-4xl">
-                    Fee Payments
-                </h1>
-                <p className="mt-3 text-base text-gray-600">
-                    Review student payment submissions and verify transactions.
-                </p>
-            </div>
-
-            {/* Summary */}
-            <div className="mb-6 grid grid-cols-1 gap-3 sm:grid-cols-3">
-                {[
-                    { label: "Total Records", value: total },
-                    {
-                        label: "Current Filter",
-                        value: status === "All" ? "All Statuses" : status,
-                    },
-                    { label: "Records Per Page", value: PAGE_SIZE },
-                ].map((item) => (
-                    <div
-                        key={item.label}
-                        className="flex flex-col gap-2 rounded-md border border-[#e8e2df] bg-white px-5 py-4"
-                    >
-                        <span className="text-xs text-neutral-500">
-                            {item.label}
-                        </span>
-                        <strong className="font-serif text-2xl text-gray-900">
-                            {item.value}
-                        </strong>
-                    </div>
-                ))}
             </div>
 
             {/* List */}

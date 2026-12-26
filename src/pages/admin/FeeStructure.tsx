@@ -101,10 +101,9 @@ export default function FeeStructures() {
 
             {/* Header */}
             <div className="flex items-start justify-between gap-4">
-                <div>
-                    <h1 className="text-2xl font-semibold">Fee Structures</h1>
-                    <p className="mt-1 text-sm text-neutral-500">
-                        View semester fee configurations for each branch and academic year.
+                <div> 
+                    <p className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-[#1a237e]">
+                    Accounts Management
                     </p>
                 </div>
 

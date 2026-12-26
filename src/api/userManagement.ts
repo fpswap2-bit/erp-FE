@@ -1,11 +1,11 @@
 import api from "./axios";
 
 import type {
-    User,
-    UserListItem,
+    // User,
+    // UserListItem,
     UserListResponse,
-    UserCategory,
-    UserStatus,
+    // UserCategory,
+    // UserStatus,
     CreateUserPayload,
     UpdateUserPayload,
     UserResponse,

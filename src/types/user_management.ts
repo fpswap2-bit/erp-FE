@@ -82,30 +82,6 @@ export interface ToggleUserStatusResponse {
     enabled: number;
 }
 
-// =====================================================
-// API ENDPOINT
-// =====================================================
-
-const BASE_URL = "/api/method/surabhierp.api.user_management";
-
-// =====================================================
-// CREATE USER
-// =====================================================
-
-export const createUser = async (
-    payload: CreateUserPayload
-): Promise<UserResponse> => {
-    const response = await api.post(
-        `${BASE_URL}.create_user`,
-        payload
-    );
-
-    return response.data.message;
-};
-
-// =====================================================
-// GET USERS
-// =====================================================
 
 export interface GetUsersParams {
     search?: string;

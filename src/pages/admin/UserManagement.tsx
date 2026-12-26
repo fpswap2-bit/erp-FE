@@ -4,10 +4,10 @@ import {
     Plus,
     Users,
     GraduationCap,
-    BriefcaseBusiness,
-    Building2,
+    // BriefcaseBusiness,
+    // Building2,
     Pencil,
-    Eye,
+    // Eye,
     ChevronLeft,
     ChevronRight,
     RefreshCw,
@@ -33,10 +33,7 @@ import type {
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
-import {
-    Card,
-    CardContent,
-} from "@/components/ui/card";
+import {Card,CardContent,} from "@/components/ui/card";
 
 const PAGE_SIZE = 10;
 
@@ -298,14 +295,6 @@ export default function UserManagement() {
                     <p className="mb-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#1a237e]">
                         Administration
                     </p>
-
-                    <h1 className="font-serif text-3xl font-bold tracking-tight sm:text-4xl">
-                        User Management
-                    </h1>
-
-                    <p className="mt-2 text-sm text-neutral-500">
-                        Manage institutional accounts, roles and access.
-                    </p>
                 </div>
 
                 <Button
@@ -316,53 +305,6 @@ export default function UserManagement() {
                     Create User
                 </Button>
             </div>
-
-            {/* SUMMARY */}
-            <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-                {[
-                    {
-                        label: "Total Users",
-                        value: total,
-                        icon: Users,
-                    },
-                    {
-                        label: "Showing",
-                        value: users.length,
-                        icon: UserCheck,
-                    },
-                    {
-                        label: "Active",
-                        value: users.filter((u) => u.enabled).length,
-                        icon: GraduationCap,
-                    },
-                    {
-                        label: "Disabled",
-                        value: users.filter((u) => !u.enabled).length,
-                        icon: UserX,
-                    },
-                ].map((item) => (
-                    <Card
-                        key={item.label}
-                        className="rounded-xl border-neutral-200 shadow-sm"
-                    >
-                        <CardContent className="flex items-center justify-between p-5">
-                            <div>
-                                <p className="text-sm text-neutral-500">
-                                    {item.label}
-                                </p>
-                                <p className="mt-1 text-2xl font-semibold">
-                                    {item.value}
-                                </p>
-                            </div>
-
-                            <div className="rounded-xl bg-[#8e1b1b]/5 p-3 text-[#8e1b1b]">
-                                <item.icon className="h-5 w-5" />
-                            </div>
-                        </CardContent>
-                    </Card>
-                ))}
-            </div>
-
             {/* FILTERS */}
             <Card className="rounded-xl border-neutral-200 shadow-sm">
                 <CardContent className="p-4">

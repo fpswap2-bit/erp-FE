@@ -54,14 +54,9 @@ export default function FeePlan() {
 
     return (
         <div className="space-y-6 text-neutral-800">
-            <div>
-                <h1 className="font-serif text-3xl font-bold tracking-tight text-gray-900">
-                    Fee Plans
-                </h1>
-                <p className="mt-1 text-sm text-neutral-500">
-                    Review student fee plans and manage semester fee overrides.
+                <p className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-[#1a237e]">
+                    Accounts Management
                 </p>
-            </div>
 
             {error && (
                 <div className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">

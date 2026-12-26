@@ -98,27 +98,6 @@ export default function EnrollmentRecords() {
                 <p className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-[#1a237e]">
                     Admission Management
                 </p>
-                <h1 className="font-serif text-3xl font-bold leading-tight text-gray-900 sm:text-4xl">
-                    Enrollment Records
-                </h1>
-                <p className="mt-3 text-base text-gray-600">
-                    Review student applications and manage enrollment submissions.
-                </p>
-            </div>
-
-            {/* Summary */}
-            <div className="mb-6 grid grid-cols-1 gap-3 sm:grid-cols-3">
-                {summary.map((s) => (
-                    <div
-                        key={s.label}
-                        className="flex flex-col gap-2 rounded-md border border-[#e8e2df] bg-white px-5 py-4"
-                    >
-                        <span className="text-xs text-neutral-500">{s.label}</span>
-                        <strong className="font-serif text-2xl text-gray-900">
-                            {s.value ?? "—"}
-                        </strong>
-                    </div>
-                ))}
             </div>
 
             {/* List */}

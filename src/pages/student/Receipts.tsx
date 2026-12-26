@@ -94,38 +94,12 @@ export default function Receipts() {
     return (
         <section>
             {/* Intro */}
-            <div className="mb-8 max-w-2xl">
+            <div className="max-w-2xl">
                 <p className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-[#1a237e]">
                     Student Portal
                 </p>
-                <h1 className="font-serif text-3xl font-bold leading-tight text-gray-900 sm:text-4xl">
-                    Fee Receipts
-                </h1>
-                <p className="mt-3 text-base text-gray-600">
-                    View and download receipts for your verified fee payments.
-                </p>
             </div>
 
-            {/* Summary */}
-            <div className="mb-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
-                <div className="flex flex-col gap-2 rounded-md border border-[#e8e2df] bg-white px-5 py-4">
-                    <span className="text-xs text-neutral-500">
-                        Total Receipts
-                    </span>
-                    <strong className="font-serif text-2xl text-gray-900">
-                        {data ? total : "—"}
-                    </strong>
-                </div>
-
-                <div className="flex flex-col gap-2 rounded-md border border-[#e8e2df] bg-white px-5 py-4">
-                    <span className="text-xs text-neutral-500">
-                        Records Per Page
-                    </span>
-                    <strong className="font-serif text-2xl text-gray-900">
-                        {PAGE_SIZE}
-                    </strong>
-                </div>
-            </div>
 
             {/* List */}
             <div className="rounded-md border border-[#e8e2df] bg-white p-4 sm:p-6">

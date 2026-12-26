@@ -53,14 +53,6 @@ export default function AdminWorkspace() {
         <p className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-[#1a237e]">
             Administration
         </p>
-
-        <h1 className="font-serif text-3xl font-bold leading-tight tracking-tight text-gray-900 sm:text-5xl">
-            Manage academic and administrative services.
-        </h1>
-
-        <p className="mt-4 text-base text-gray-600">
-            Select a department or service to continue.
-        </p>
     </div>
 
     <div className="rounded-[40px] bg-lime-500/10 border-neutral-600 p-6 sm:p-10">
