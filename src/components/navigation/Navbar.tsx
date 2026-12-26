@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, NavLink, useNavigate } from "react-router-dom";
-import {Home,FileText,Wallet,CreditCard,Receipt,User,Landmark,Menu,X,LogOut,} from "lucide-react";
+import {Home,FileText,Wallet,CreditCard,Receipt,User,Users,Landmark,Menu,X,LogOut,} from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useAuthStore } from "@/store/authStore";
 import { ADMIN_ROLES, getPortalPath } from "@/routes/portal";
@@ -23,6 +23,7 @@ const STUDENT_LINKS = [
 const ADMIN_LINKS = [
     { label: "Home", to: "/admin", icon: Home, end: true },
     { label: "Enrollment", to: "/admin/enrollment-records", icon: FileText },
+    { label: "User Management", to: "/admin/users", icon: Users },
     { label: "Fee Plan", to: "/admin/fee-plan", icon: Wallet },
     { label: "Fee Structure", to: "/admin/fee-structure", icon: CreditCard },
     { label: "Fees Record", to: "/admin/fee-payment", icon: Receipt },
